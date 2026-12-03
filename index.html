@@ -75,6 +75,13 @@ footer.sec{padding:28px 40px;font-size:15px;color:var(--muted)}
 .ak button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 10px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
 .ak .ak-st{font-weight:700;color:var(--red);font-size:15px}
 .ak .ak-lab{font-size:14px;color:var(--muted)}
+.sd canvas{width:100%;aspect-ratio:10/7;display:block;max-width:480px;margin:0 auto}
+.sd .sd-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sd input[type=range]{flex:1;min-width:120px;accent-color:var(--red)}
+.sd button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 10px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+.sd .sd-st{font-weight:700;color:var(--red);font-size:15px;line-height:1.35}
+.sd .sd-lab{font-size:14px;color:var(--muted)}
+.sd .sd-note{font-size:14px;color:var(--muted);line-height:1.4}
 @media (max-width:860px){
  h1{font-size:44px}h2.title{font-size:34px}.step{flex-direction:column;gap:12px}.step .lab{flex:none}.step .lab p.d{margin-top:12px}
  .cards,.cards.lg,.cols{flex-direction:column}.sec,header.sec,.hero{padding-left:20px;padding-right:20px}.big{font-size:22px;word-break:break-word}h2.lets{font-size:38px}
@@ -120,6 +127,11 @@ footer.sec{padding:28px 40px;font-size:15px;color:var(--muted)}
 </g>
 </svg>
 <svg id="cube" viewBox="-70 -70 140 140" width="134" height="134" aria-label="Shadow of a 7D cube"></svg></div>
+<div class="sd"><p style="margin:10px 0 4px"><b>Try it: </b>turn the 7D space and watch the seven axes appear on paper.</p>
+<canvas width="800" height="560" aria-label="Seven mutually perpendicular axes projected onto a plane"></canvas>
+<div class="sd-row"><span class="sd-lab">Turn</span><input class="sd-turn" type="range" min="0" max="100" value="0" aria-label="Turn the 7D space"><button class="sd-reset" type="button">Reset</button></div>
+<div class="sd-row" style="margin-top:6px"><span class="sd-st"></span></div>
+<div class="sd-row"><span class="sd-note"></span></div></div>
 <p><b>Another reading: </b>in the plane, at most 2 lines are perpendicular, and in 3D at most 3. In a 7-dimensional space, 7 mutually perpendicular axes exist. Drawn on paper, they become a projection, the same way a cube is drawn on a flat sheet.</p>
 <p><b>Check: </b>seven red lines are visible and follow a rule. The perpendicularity lives in the geometry behind the drawing.</p></div>
 <div class="card"><p class="ct">2 · Red lines in transparent ink</p><div class="ill"><svg width="240" height="180" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -210,5 +222,30 @@ const P=[];for(let m=0;m<128;m++){let x=0,y=0;for(let k=0;k<7;k++)if(m>>k&1){x+=
 let mx=0,my=0;P.forEach(p=>{mx+=p[0]/128;my+=p[1]/128});const S=17;let c='';
 for(let k=0;k<7;k++){let d='';for(let m=0;m<128;m++)if(!(m>>k&1)){const a=P[m],b=P[m|1<<k];d+='M'+((a[0]-mx)*S).toFixed(1)+' '+((a[1]-my)*S).toFixed(1)+'L'+((b[0]-mx)*S).toFixed(1)+' '+((b[1]-my)*S).toFixed(1)}c+='<path d="'+d+'" stroke="'+C[k]+'" stroke-width=".5" stroke-opacity=".65" fill="none"/>'}
 document.getElementById('cube').innerHTML=c;
+})();
+(function(){
+const root=document.querySelector('.sd'),cv=root.querySelector('canvas'),g=cv.getContext('2d'),sl=root.querySelector('.sd-turn'),st=root.querySelector('.sd-st'),nt=root.querySelector('.sd-note');
+const C=["#e63946","#f4a261","#e9c46a","#2a9d8f","#4895ef","#7b5cd6","#d6409f"],K=Math.sqrt(2/7);
+const u0=[1,0,0,0,0,0,0],v0=[0,1,0,0,0,0,0],u1=[],v1=[];
+for(let i=0;i<7;i++){u1.push(K*Math.cos(2*Math.PI*i/7));v1.push(K*Math.sin(2*Math.PI*i/7))}
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),nrm=a=>{const l=Math.sqrt(dot(a,a));return a.map(x=>x/l)};
+function frame(t){let u=nrm(u0.map((x,i)=>(1-t)*x+t*u1[i]));let v=v0.map((x,i)=>(1-t)*x+t*v1[i]);const d=dot(v,u);v=nrm(v.map((x,i)=>x-d*u[i]));return[u,v]}
+function draw(){const t=Math.pow(sl.value/100,1.8),[u,v]=frame(t),W=cv.width,H=cv.height,cx=W/2,cy=H/2,S=250;
+g.clearRect(0,0,W,H);g.lineCap='round';g.font='700 26px Satoshi,Helvetica,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';
+let vis=0;const L=[];
+for(let i=0;i<7;i++){const x=u[i]*S,y=-v[i]*S,len=Math.hypot(x,y);L.push(len);
+ if(len>14){vis++;g.strokeStyle=C[i];g.lineWidth=9;g.beginPath();g.moveTo(cx-x,cy-y);g.lineTo(cx+x,cy+y);g.stroke();
+  if(len>40){g.fillStyle=C[i];const k=(len+30)/len;g.fillText('e'+(i+1),cx+x*k,cy+y*k)}}}
+for(let i=6;i>=0;i--){if(L[i]<=14){g.fillStyle=C[i];g.globalAlpha=.55;g.beginPath();g.arc(cx,cy,7,0,7);g.fill();g.globalAlpha=1}}
+g.fillStyle='#1a1a1a';g.beginPath();g.arc(cx,cy,6,0,7);g.fill();
+const a=[u[0],v[0]],b=[u[1],v[1]],la=Math.hypot(...a),lb=Math.hypot(...b);
+let ang=null;if(la>.05&&lb>.05)ang=Math.round(Math.acos(Math.min(1,Math.abs(a[0]*b[0]+a[1]*b[1])/(la*lb)))*180/Math.PI);
+if(t<.02)st.textContent='Only 2 axes lie on the paper, and they are perpendicular. The other 5 point out of it.';
+else if(t>.98)st.textContent='All 7 axes are on the paper. None looks perpendicular.';
+else st.textContent=vis+' of 7 axes are visible'+(ang!==null?'. Red and orange look '+ang+'° apart.':'.');
+nt.textContent=(t<.02)?'In 7D every pair is at 90° (eᵢ · eⱼ = 0).':'In 7D, red and orange are still exactly 90°. Only the view changed.'}
+sl.oninput=draw;
+root.querySelector('.sd-reset').onclick=()=>{let f=()=>{const x=+sl.value;if(x<=1){sl.value=0}else{sl.value=x*.85;requestAnimationFrame(f)}draw()};f()};
+draw();
 })();
 </script></body></html>
