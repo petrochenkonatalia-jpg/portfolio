@@ -143,7 +143,7 @@ footer.sec{padding:28px 40px;font-size:15px;color:var(--muted)}
 <p><b>Check: </b>a clever brand moment. Needs a real test with colour-blind viewers, who may read it differently.</p></div>
 <div class="card"><p class="ct">4 · A line in the form of a kitten</p>
 <div class="ak"><canvas width="800" height="800" aria-label="Anamorphic kitten made of straight line segments"></canvas>
-<div class="ak-row"><span class="ak-lab">Angle</span><input class="ak-yaw" type="range" min="-60" max="60" value="38" aria-label="Viewing angle"><button class="ak-snap" type="button">Find the spot</button><button class="ak-auto" type="button">Spin</button></div>
+<div class="ak-row"><span class="ak-lab">Angle</span><input class="ak-yaw" type="range" min="-60" max="60" value="38" aria-label="Viewing angle"><button class="ak-snap" type="button">Find the spot</button></div>
 <div class="ak-row" style="margin-top:6px"><span class="ak-st"></span></div></div>
 <p><b>Another reading: </b>in mathematics, a line (a curve) is any continuous one-dimensional object. A kitten's outline is one closed line. The other option is an anamorphic drawing, where straight lines form a kitten from one viewing angle. Drag the slider: every segment is straight and hangs at its own depth, and only from one viewpoint do they form the kitten.</p>
 <p><b>Check: </b>it keeps the line and delivers the "cute" the market research asked for.</p></div></div>
@@ -190,7 +190,7 @@ segs.slice().sort((a,b)=>b.d-a.d).forEach(s=>{const a=proj(s[0],s.d,cam,fw,rt,up
 const m=Math.abs(yaw);st.textContent=m<3?'It\u2019s a kitten!':m<12?'Almost\u2026':'Just lines'}
 sl.oninput=()=>{yaw=+sl.value;draw()};
 root.querySelector('.ak-snap').onclick=()=>{anim=false;const f=()=>{if(Math.abs(yaw)<.4){yaw=0}else{yaw*=.88;requestAnimationFrame(f)}sl.value=yaw;draw()};f()};
-root.querySelector('.ak-auto').onclick=()=>{anim=!anim;if(anim)loop()};
+
 function loop(){if(!anim)return;yaw=Math.sin(performance.now()/1500)*55;sl.value=yaw;draw();requestAnimationFrame(loop)}
 draw();
 })();
