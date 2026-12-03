@@ -82,15 +82,19 @@ footer.sec{padding:28px 40px;font-size:15px;color:var(--muted)}
 .sd .sd-st{font-weight:700;color:var(--red);font-size:15px;line-height:1.35}
 .sd .sd-lab{font-size:14px;color:var(--muted)}
 .sd .sd-note{font-size:14px;color:var(--muted);line-height:1.4}
+.hero-in{position:relative}
+.hero-art{display:block;width:100%;height:auto}
+.hero-txt{position:absolute;left:0;top:0;width:56%}
 @media (max-width:860px){
+ .hero-txt{position:static;width:auto;order:-1;padding-bottom:8px}.hero-in{display:flex;flex-direction:column}.hero-art{aspect-ratio:1200/900;object-fit:cover;object-position:bottom}
  h1{font-size:44px}h2.title{font-size:34px}.step{flex-direction:column;gap:12px}.step .lab{flex:none}.step .lab p.d{margin-top:12px}
  .cards,.cards.lg,.cols{flex-direction:column}.sec,header.sec,.hero{padding-left:20px;padding-right:20px}.big{font-size:22px;word-break:break-word}h2.lets{font-size:38px}
 }
 </style></head><body>
 <header class="sec first"><div class="in"><nav><a href="#how">How I work</a><a href="#case">Case study</a><a href="#exp">Experience</a><a href="#contact">Contact</a></nav></div></header>
-<section class="sec hero"><div class="in"><h1>Natalia Petrachenka</h1>
+<section class="sec hero"><div class="in hero-in"><img class="hero-art" src="hero.jpg" width="1200" height="1612" alt="Illustration: a girl playing a flute, her hair turning into a castle, a palette and music"><div class="hero-txt"><h1>Natalia Petrachenka</h1>
 <div class="tag"><p>Product designer with 5+ years in SaaS.</p><p>Visual designer with 14+ years.</p><p class="m">Human with 40 years of great life experience.</p></div>
-<p class="statement">I turn complex workflows into simple, scalable experiences. I start with <span class="red">why</span>: what the real problem is, who has it, and what we can realistically ship given time, tech, and business limits.</p></div></section>
+<p class="statement">I turn complex workflows into simple, scalable experiences. I start with <span class="red">why</span>: what the real problem is, who has it, and what we can realistically ship given time, tech, and business limits.</p></div></div></section>
 <section class="sec case" id="case"><div class="in">
 <p class="eyebrow">Case study · The impossible brief</p>
 <h2 class="title">Seven red lines:<br>where "impossible" becomes possible</h2>
